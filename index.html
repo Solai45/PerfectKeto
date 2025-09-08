@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>perfectKeto</title>
+
+    <!-- bootstrap Icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Tailwind - CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- link- CSS -->
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="bg-black">
+      <nav
+        class="py-4 px-8 flex items-center justify-between mx-auto lg:max-w-[96%]"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center logo">
+          <h1 class="text-white text-3xl font-extrabold">Perfect Keto</h1>
+        </a>
+
+        <!-- Hamburger / Close button (mobile only) -->
+        <button
+          id="menu-btn"
+          class="block md:hidden text-white focus:outline-none"
+        >
+          <!-- Hamburger Icon -->
+          <svg
+            id="hamburger-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-8 h-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <!-- Close Icon (hidden by default) -->
+          <svg
+            id="close-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-8 h-8 hidden"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <!-- Nav Items -->
+        <div
+          id="menu"
+          class="hidden max-w-[100%] md:flex items-center gap-6 flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-black md:bg-transparent p-6 md:p-0 z-[33]"
+        >
+          <!-- Search -->
+          <div class="flex flex-col items-center gap-2 justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-width="2"
+                d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
+              />
+            </svg>
+            <p class="text-white">Search</p>
+          </div>
+
+          <!-- About -->
+          <div class="flex flex-col items-center gap-2 justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-width="2"
+                d="M4.37 7.657c2.063.528 2.396 2.806 3.202 3.87 1.07 1.413 2.075 1.228 3.192 2.644 1.805 2.289 1.312 5.705 1.312 6.705M20 15h-1a4 4 0 0 0-4 4v1M8.587 3.992c0 .822.112 1.886 1.515 2.58 1.402.693 2.918.351 2.918 2.334 0 .276 0 2.008 1.972 2.008 2.026.031 2.026-1.678 2.026-2.008 0-.65.527-.9 1.177-.9H20M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+              />
+            </svg>
+            <p class="text-white">About</p>
+          </div>
+
+          <!-- Learn -->
+          <div class="flex flex-col items-center gap-2 justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 9a3 3 0 0 1 3-3m-2 15h4m0-3c0-4.1 4-4.9 4-9A6 6 0 1 0 6 9c0 4 4 5 4 9h4Z"
+              />
+            </svg>
+            <p class="text-white">Learn</p>
+          </div>
+
+          <!-- Account -->
+          <div class="flex flex-col items-center gap-2 justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-width="2"
+                d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              />
+            </svg>
+            <p class="text-white">Account</p>
+          </div>
+
+          <!-- Cart -->
+          <div class="flex flex-col items-center gap-2 justify-center">
+            <svg
+              class="w-6 h-6 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"
+              />
+            </svg>
+            <p class="text-white">Cart</p>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="lg:max-w-[96%] mx-auto">
+        <ul class="flex gap-6 p-4 font-semibold flex-wrap">
+          <li><a href="#">Shop all</a></li>
+          <li><a href="#"> Learn about keto</a></li>
+          <li><a href="#">keto Receipe</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </section>
+      <section
+        class="lg:bg-[url('/assets/header-bg.png')] bg-[url('/assets/md-bg-img.png')] bg-cover bg-center w-full h-screen md:w-auto md:h-auto"
+      >
+        <div class="lg:max-w-[96%] px-5 py-10 mx-auto">
+          <div
+            class="lg:pl-30 md:p-13 lg:py-40 py-0 flex flex-col gap-5 max-w-[620px]"
+          >
+            <p class="font-bold text-[#4C4B4B]">America's #1 Keto Brand*</p>
+            <h1 class="md:text-5xl text-3xl font-extrabold">
+              Get your health back on track
+            </h1>
+            <p class="font-semibold">
+              Feel your best with high-quality, low-carb supplements & snacks.
+            </p>
+            <button
+              class="py-2 px-12 bg-black text-white font-bold rounded-xl w-fit hover:bg-white hover:text-black duration-300 cursor-pointer"
+            >
+              Shop Now
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="flex bg-[#FDEEE0]">
+        <div class="relative overflow-hidden py-7 w-full">
+          <div class="group">
+            <!-- Outer viewport -->
+            <div class="relative mx-auto overflow-hidden">
+              <!-- Track with duplicated content for seamless loop -->
+              <div class="flex animate-marquee items-center gap-10">
+                <!-- Content Set A -->
+                <div class="flex items-center gap-10 shrink-0">
+                  <ul class="flex list-none gap-10">
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      America's #1 Keto Brand
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      Clean Ingredients
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      No Added Sugar or Seed Oils
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      Certified Gluten-Free
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Content Set B (Duplicate of A) -->
+                <div
+                  class="flex items-center gap-10 shrink-0"
+                  aria-hidden="true"
+                >
+                  <ul class="flex list-none gap-10">
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      America's #1 Keto Brand
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      Clean Ingredients
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      No Added Sugar or Seed Oils
+                    </li>
+                    <li
+                      class="flex items-center text-lg font-semibold text-amber-900"
+                    >
+                      <span
+                        class="w-2 h-2 bg-amber-700 rounded-full mr-3"
+                      ></span>
+                      Certified Gluten-Free
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-[#E9E9E9]">
+        <div
+          class="grid lg:grid-cols-3 gap-10 items-baseline grid-cols-1 max-w-6xl mx-auto px-5 py-10"
+        >
+          <div class="flex flex-col items-center justify-center text-center">
+            <img
+              src="./assets/scale.svg"
+              alt=""
+              class="mb-4 max-w-[150px] max-h-[130px]"
+            />
+            <div>
+              <h4>Support Weight Loss</h4>
+              <p>
+                Turn fat into fuel. Easy for beginners and effective for pros.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center">
+            <img
+              src="./assets/candy.svg"
+              alt=""
+              class="mb-4 max-w-[150px] max-h-[130px]"
+            />
+            <div>
+              <h4>Enjoy Tasty Food</h4>
+              <p>
+                You can still indulge. A keto diet is a delicious diet that
+                fuels your body and mind.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center">
+            <img
+              src="./assets/bolt.svg"
+              alt=""
+              class="mb-4 max-w-[150px] max-h-[130px]"
+            />
+            <div>
+              <h4>Feel Energized</h4>
+              <p>
+                Focus for longer, think more clearly, and power through your
+                workouts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="max-w-6xl mx-auto px-5 py-10">
+        <div
+          class="py-10 px-4 flex justify-between items-center flex-wrap gap-6"
+        >
+          <h2 class="text-xl font-bold">Featured Products</h2>
+          <div>
+            <p
+              class="py-3 px-5 rounded-xl border bg-[#F7F7F7] text-xl font-bold text-[#575757] cursor-pointer"
+            >
+              Shop All Products
+            </p>
+          </div>
+        </div>
+        <div class="swiper">
+          <!-- Additional required wrapper -->
+          <div class="swiper-wrapper">
+            <!-- Slides -->
+            <div class="swiper-slide">
+              <div
+                class="border py-9 px-6 border-teal-500 rounded-2xl m-[1rem] lg:m-auto bg-[#F7F7F7] h-[-webkit-fill-available] flex flex-col justify-between"
+              >
+                <img
+                  src="./assets/box-img.png"
+                  alt=""
+                  class="mx-auto h-[50%]"
+                />
+                <div class="flex flex-col gap-[14px] flex-1">
+                  <div class="flex justify-between mb-auto">
+                    <div class="flex">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p>5962+ review</p>
+                    </div>
+                  </div>
+                  <h1 class="font-extrabold text-4xl line-clamp-2 mb-auto">
+                    Grass-Fed Collagen Peptides
+                  </h1>
+                  <p class="font-semibold text-2xl mt-5">$ 43.99</p>
+                  <button
+                    class="bg-black py-1 px-6 rounded-xl text-white font-bold border hover:bg-white hover:text-black cursor-pointer mt-4 duration-200"
+                  >
+                    Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div
+                class="border py-9 px-6 border-yellow-500 rounded-2xl m-[1rem] lg:m-auto bg-[#F7F7F7] h-[-webkit-fill-available] flex flex-col justify-between"
+              >
+                <img
+                  src="./assets/box-img (1).png"
+                  alt=""
+                  class="mx-auto h-[50%]"
+                />
+                <div class="flex flex-col gap-[14px] flex-1">
+                  <div class="flex justify-between mb-auto">
+                    <div class="flex">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p>4487+ Reviews</p>
+                    </div>
+                  </div>
+                  <h1 class="font-extrabold text-4xl line-clamp-2 mb-auto">
+                    Collagen Protein Bars
+                  </h1>
+                  <p class="font-semibold text-2xl mt-5">$44.99</p>
+                  <button
+                    class="bg-black py-1 px-6 rounded-xl text-white font-bold border hover:bg-white hover:text-black cursor-pointer mt-4 duration-200"
+                  >
+                    Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div
+                class="border py-9 px-6 border-red-500 rounded-2xl m-[1rem] lg:m-auto bg-[#F7F7F7] h-[-webkit-fill-available] flex flex-col justify-between"
+              >
+                <img
+                  src="./assets/box-img (2).png"
+                  alt=""
+                  class="mx-auto h-[50%]"
+                />
+                <div class="flex flex-col gap-[14px] flex-1">
+                  <div class="flex justify-between mb-auto">
+                    <div class="flex">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        xml:space="preserve"
+                        width="20"
+                        height="20"
+                        style="
+                          shape-rendering: geometricPrecision;
+                          text-rendering: geometricPrecision;
+                          image-rendering: optimizeQuality;
+                          fill-rule: evenodd;
+                          clip-rule: evenodd;
+                        "
+                        viewBox="0 0 6.827 6.827"
+                      >
+                        <path
+                          style="fill: #ff8f00; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923-1.343.923-.239.164.082-.278.462-1.564-1.292-.992-.23-.176.29-.008 1.63-.044.544-1.535.097-.274z"
+                        />
+                        <path
+                          style="fill: #e68100; fill-rule: nonzero"
+                          d="m3.51 1.252.546 1.536 1.628.043.29.008-.23.176-1.293.993.463 1.563.082.277-.239-.163-1.344-.923V.98z"
+                        />
+                        <path style="fill: none" d="M0 0h6.827v6.827H0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p>4488+ Reviews</p>
+                    </div>
+                  </div>
+                  <h1 class="font-extrabold text-4xl line-clamp-2 mb-auto">
+                    MCT Oil Powder
+                  </h1>
+                  <p class="font-semibold text-2xl mt-5">$40.99</p>
+                  <button
+                    class="bg-black py-1 px-6 rounded-xl text-white font-bold border hover:bg-white hover:text-black cursor-pointer mt-4 duration-200"
+                  >
+                    Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- If we need scrollbar -->
+          <div class="swiper-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- Learn -->
+      <section class="bg-white">
+        <div class="max-w-6xl mx-auto px-5 py-10">
+          <h2 class="text-4xl text-center font-bold">Learn About Keto.</h2>
+          <div class="grid md:grid-cols-2 grid-cols-1 my-10">
+            <div>
+              <div class="md:max-w-2xl pt-10 grid grid-cols-[1fr_4fr]">
+                <div>
+                  <img
+                    src="./assets/learn-icon/learn-icon-1.png"
+                    alt="icon"
+                    class="max-w-[70%] h-auto"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold">What is Keto?</h3>
+                  <p class="text-lg py-5">
+                    What makes it different from other low-carb diets? How do I
+                    do it, and how do I know it’s working? Learn everything you
+                    need to know about keto, its many benefits and the science
+                    behind them.
+                  </p>
+                  <a href="" class="text-green-600 underline"
+                    >Learn About all Keto ->
+                  </a>
+                </div>
+              </div>
+              <div class="md:max-w-2xl pt-10 grid grid-cols-[1fr_4fr]">
+                <div>
+                  <img
+                    src="./assets/learn-icon/learn-2.png"
+                    alt="icon"
+                    class="max-w-[70%] h-auto"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold">How do I start keto?</h3>
+                  <p class="text-lg py-5">
+                    Ready to get started but feel overwhelmed by this new
+                    lifestyle and all you have to learn about it? Follow this
+                    step-by-step program where we’ll walk you through how to
+                    begin and get results.
+                  </p>
+                  <a href="" class="text-green-600 underline"
+                    >Get into Keto ->
+                  </a>
+                </div>
+              </div>
+              <div class="md:max-w-2xl pt-10 grid grid-cols-[1fr_4fr]">
+                <div>
+                  <img
+                    src="./assets/learn-icon/learn-3.png"
+                    alt="icon"
+                    class="max-w-[70%] h-auto"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold">
+                    Will I lose weight on keto?
+                  </h3>
+                  <p class="text-lg py-5">
+                    The Ketogenic Diet is quickly becoming known for its
+                    incredible weight loss benefits. Learn how you can use keto
+                    can help you meet your weightloss and health goals.
+                  </p>
+                  <a href="" class="text-green-600 underline"
+                    >Weight Loss & Keto ->
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between p-10 flex-wrap gap-6">
+                <p>
+                  <span
+                    class="rounded-full bg-gray-500 text-white px-3 py-1 text-sm"
+                    >?</span
+                  >
+                  HOW TO USE
+                </p>
+                <p class="underline">All Products Guide? -></p>
+              </div>
+              <div
+                class="bg-[url('./assets/learn-bg.png')] bg-cover bg-center h-150 w-full p-10 lg:ps-25 md:ps-10 sm:ps-30 ps-10"
+              >
+                <div class="swiper mySwiper">
+                  <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                      <div>
+                        <h3 class="text-2xl font-bold mb-10">
+                          Exogenous Ketones
+                        </h3>
+                        <p
+                          class="text-lg font-semibold text-gray-500 leading-8"
+                        >
+                          Doctor-developed powder made from high-quality beta
+                          hydroxy-butyrate (BHB). Boost ketone levels. Get back
+                          into ketosis.
+                        </p>
+                        <img
+                          src="./assets/card-img/card-img-1.png"
+                          alt="banner"
+                          class="h-[65%] mx-auto"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                      <div>
+                        <h3 class="text-2xl font-bold mb-10">Keto Collagen</h3>
+                        <p
+                          class="text-lg font-semibold text-gray-500 leading-8"
+                        >
+                          Stay keto and healthy on the go with these clean and
+                          delicious bars, available in four flavors.
+                        </p>
+                        <img
+                          src="./assets/card-img/card-image-2.png"
+                          alt="banner"
+                          class="h-[65%] mx-auto"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide">
+                      <div>
+                        <h3 class="text-2xl font-bold mb-10">Nola Bars</h3>
+                        <p
+                          class="text-lg font-semibold text-gray-500 leading-8"
+                        >
+                          A delicious, keto-friendly snack bar for any time of
+                          the day.
+                        </p>
+                        <img
+                          src="./assets/card-img/card-img-3.png"
+                          alt="banner"
+                          class="h-[65%] mx-auto"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Pagination & Navigation -->
+                  <div class="swiper-pagination"></div>
+                  <div class="swiper-button-prev"></div>
+                  <div class="swiper-button-next"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section class="bg-amber-50">
+        <div class="max-w-6xl mx-auto py-10 px-5">
+          <h2 class="text-4xl text-center font-bold">
+            Customers love Perfect Keto.
+          </h2>
+          <div class="text-center py-5 font-semibold text-gray-400">
+            13,000+ Reviews ⭐⭐⭐⭐⭐
+          </div>
+          <div class="grid md:grid-cols-3 grid-cols-1 md:gap-20 gap-10 mb-10">
+            <div class="text-center flex flex-col">
+              <div class="font-semibold text-gray-600 mb-5 max-w-sm mx-auto">
+                Amazing product - absolutely love the taste and the extra energy
+                it provides.
+              </div>
+              <div class="mt-auto">
+                <div class="flex gap-5 justify-center pb-1">
+                  <div class="font-bold">David H.</div>
+                  <div class="font-light">✅ Verified Review</div>
+                </div>
+                <div class="font-semibold text-gray-600 py-2">
+                  Base Exogenous Ketons
+                </div>
+              </div>
+              <hr class="w-50 border-t-2 border-gray-400 mx-auto" />
+            </div>
+            <div class="text-center flex flex-col">
+              <div class="font-semibold text-gray-600 mb-5 max-w-sm mx-auto">
+                This is so good. I put it in my coffee every morning. I love
+                it!.
+              </div>
+              <div class="mt-auto">
+                <div class="flex gap-5 justify-center pb-1">
+                  <div class="font-bold">Crystal L.</div>
+                  <div class="font-light">✅ Verified Review</div>
+                </div>
+                <div class="font-semibold text-gray-600 py-2">
+                  MCT Oil Powder
+                </div>
+              </div>
+              <hr class="w-50 border-t-2 border-gray-400 mx-auto" />
+            </div>
+            <div class="text-center flex flex-col">
+              <div class="font-semibold text-gray-600 mb-5 max-w-sm mx-auto">
+                These bars are by far the best keto snack there is!.
+              </div>
+              <div class="mt-auto">
+                <div class="flex gap-5 justify-center pb-1">
+                  <div class="font-bold">Karen W.</div>
+                  <div class="font-light">✅ Verified Review</div>
+                </div>
+                <div class="font-semibold text-gray-600 py-2">Keto Bars</div>
+              </div>
+              <hr class="w-50 border-t-2 border-gray-400 mx-auto" />
+            </div>
+          </div>
+          <div
+            class="grid sm:grid-cols-2 md:grid-cols-4 gap-2 mx-auto place-items-center"
+          >
+            <img src="./assets/cards/card-1.png" alt="card" />
+            <img src="./assets/cards/card-2.png" alt="card" />
+            <img src="./assets/cards/card-3.png" alt="card" />
+            <img src="./assets/cards/card-4.png" alt="card" />
+          </div>
+          <div>
+            <div
+              class="flex items-center justify-center gap-2 border rounded-2xl px-2 py-0.5 mx-auto bg-gray-200 text-gray-600 border-gray-400 w-fit mx-auto my-2"
+            >
+              <span class="text-sm">This widget is powered by</span>
+              <span
+                class="text-sm font-bold border rounded-2xl px-1 text-black border-black bg-gray-200 cursor-pointer"
+              >
+                archieve
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keto-Success -->
+      <section class="bg-white">
+        <div class="max-w-6xl mx-auto py-10 px-5">
+          <div class="grid lg:grid-cols-2 grid-cols-1 gap-10">
+            <div class="text-center lg:text-left">
+              <h2 class="text-4xl font-bold mb-5">Keto Success Stories</h2>
+              <h4 class="text-2xl font-semibold text-gray-500 mb-5">
+                Amazing Before & After Results
+              </h4>
+              <p class="leading-8 text-gray-400 font-semibold mb-5">
+                Our success is your success. Hear from a few of the hundreds of
+                low-carb and keto success stories our readers have sent us.
+              </p>
+              <div
+                class="flex gap-5 items-center justify-center lg:justify-start"
+              >
+                <button
+                  class="border px-4 py-2 text-white bg-black/90 cursor-pointer rounded-lg sm:text-xl font-semibold hover:bg-black/80"
+                >
+                  View All Stories
+                </button>
+                <a
+                  href="#"
+                  class="sm:text-lg font-semibold underline text-green-600"
+                  >Submit your story</a
+                >
+              </div>
+            </div>
+            <div>
+              <img
+                src="./assets/success-right-img.png"
+                alt="banner"
+                class="max-w-[100%] h-[100%] mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- footer -->
+      <footer class="bg-black text-gray-200">
+        <div class="max-w-6xl mx-auto py-10">
+          <div class="grid md:grid-cols-2 grid-cols-1 gap-7 px-5">
+            <div>
+              <h4 class="text-2xl font-semibold mb-3">
+                Join the Internet's largest keto newsletter
+              </h4>
+              <p class="font-light">
+                We'll send you articles, product guides, and exclusive offers
+                customized to your goals.
+              </p>
+            </div>
+            <div class="flex md:justify-center items-center gap-2">
+              <input
+                type="email"
+                class="border border-gray-500 px-2 py-1 w-100 rounded-lg"
+                placeholder="Enter a E-Mail"
+              />
+              <button
+                class="border px-4 py-2 text-black bg-white cursor-pointer rounded-2xl font-semibold hover:bg-white/80"
+              >
+                SUBMIT
+              </button>
+            </div>
+          </div>
+          <hr class="text-gray-500 my-15" />
+          <div
+            class="px-5 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 w-fit md:mx-auto gap-10 mb-10"
+          >
+            <ul class="space-y-3">
+              <h2 class="font-bold text-lg mb-5">SHOP</h2>
+              <li class="cursor-pointer hover:underline text-sm">
+                Keto Collagen
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">Keto Bars</li>
+              <li class="cursor-pointer hover:underline text-sm">Nola Bars</li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Exogenous Ketones Drink Mix
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Keto Starter Kit
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">Deals</li>
+              <li class="cursor-pointer hover:underline text-sm">Shop All</li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Take the Quiz
+              </li>
+            </ul>
+            <ul class="space-y-3">
+              <h2 class="font-bold text-lg mb-5">LEARN</h2>
+              <li class="cursor-pointer hover:underline text-sm">
+                Keto Diet Guide
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                How to Start Keto
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Keto Calculator
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                How to Use Our Products
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Subscribe to our Newsletter
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">All Guides</li>
+            </ul>
+            <ul class="space-y-3">
+              <h2 class="font-bold text-lg mb-5">RESOURCE</h2>
+              <li class="cursor-pointer hover:underline text-sm">Blog</li>
+              <li class="cursor-pointer hover:underline text-sm">Receipes</li>
+              <li class="cursor-pointer hover:underline text-sm">Podcast</li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Help Center
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Shipping Policy
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Return policy
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">All Guides</li>
+            </ul>
+            <ul class="space-y-3">
+              <h2 class="font-bold text-lg mb-5">ABOUT US</h2>
+              <li class="cursor-pointer hover:underline text-sm">Our Story</li>
+              <li class="cursor-pointer hover:underline text-sm">
+                Our Editorial Teams
+              </li>
+              <li class="cursor-pointer hover:underline text-sm">Careers</li>
+              <li class="cursor-pointer hover:underline text-sm">Press</li>
+              <li class="cursor-pointer hover:underline text-sm">Coupens</li>
+              <li class="cursor-pointer hover:underline text-sm">Reviews</li>
+            </ul>
+            <ul class="space-y-3">
+              <h2 class="font-bold text-lg mb-5">PARTNERS</h2>
+              <li class="cursor-pointer hover:underline text-sm">Affilates</li>
+              <li class="cursor-pointer hover:underline text-sm">Wholesales</li>
+              <li class="cursor-pointer hover:underline text-sm">Dropship</li>
+            </ul>
+          </div>
+          <div class="px-5 md:flex justify-between items-center gap-10 mb-10">
+            <div
+              class="px-3 w-fit py-2 rounded-lg text-sm font-light text-gray-200 bg-neutral-800 mb-6"
+            >
+              The content in this website is not medical advice and it's
+              intended for informational and educational purposes only.
+            </div>
+            <div
+              class="flex md:justify-around justify-start items-center gap-5"
+            >
+              <div>
+                <i
+                  class="bi bi-chat-right-text-fill text-2xl cursor-pointer"
+                ></i>
+              </div>
+              <div>
+                <p class="cursor-pointer hover:underline">Contact Us</p>
+                <p class="cursor-pointer hover:underline">
+                  hello@perfectketo.com
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 grid md:grid-cols-[2fr_1fr] grid-cols-1">
+            <div
+              class="flex xl:gap-7 md:gap-4 sm:gap-7 gap-2 sm:text-base text-xs items-center text-gray-300 mb-5"
+            >
+              <span>© 2025 Perfect Keto Group</span>
+              <span>.</span>
+              <span class="cursor-pointer hover:underline"> Terms</span>
+              <span>.</span>
+              <span class="cursor-pointer hover:underline">Privacy </span>
+              <span>.</span>
+              <span class="cursor-pointer hover:underline"> Disclaimer</span>
+            </div>
+            <div class="flex gap-5 md:ml-auto text-2xl text-gray-600">
+              <i class="bi bi-instagram cursor-pointer hover:text-gray-300"></i>
+              <i class="bi bi-facebook cursor-pointer hover:text-gray-300"></i>
+              <i class="bi bi-twitter cursor-pointer hover:text-gray-300"></i>
+              <i class="bi bi-pinterest cursor-pointer hover:text-gray-300"></i>
+              <i class="bi bi-youtube cursor-pointer hover:text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- js -->
+
+    <script src="./app.js"></script>
+  </body>
+</html>
